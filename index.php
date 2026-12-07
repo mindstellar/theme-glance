@@ -17,9 +17,9 @@ Author: Mindstellar
 Author URI: https://mindstellar.com
 Widgets: header, footer
 Theme update URI: glance
-Requires Shopclass: 7.0.0
-Tested up to: 7.1.0
-Requires PHP: 8.0
+Requires Shopclass: 7.2.0
+Tested up to: 7.2.0
+Requires PHP: 8.2
 Modes: classifieds
 */
 

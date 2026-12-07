@@ -73,40 +73,7 @@
         if (!el || el.dataset.postWired) { return; }
         el.dataset.postWired = '1';
 
-        var hint = field.querySelector('.post-hint');
-        if (hint) { addDescribedBy(el, hint.id); }
-
-        var max = parseInt(field.getAttribute('data-max'), 10) || 0;
-        var count = null;
-        if (max > 0 && !window.tinymce) {
-            count = document.createElement('span');
-            count.className = 'post-count';
-            count.id = el.id + '-count';
-            field.appendChild(count);
-            addDescribedBy(el, count.id);
-        }
-
-        function hiddenEditor() {
-            return el.tagName === 'TEXTAREA' && window.getComputedStyle(el).display === 'none';
-        }
-
         function update() {
-            if (count && hiddenEditor()) {
-                count.hidden = true;
-                el.required = false;
-                el.setCustomValidity('');
-                return;
-            }
-            if (count) {
-                var n = el.value.length;
-                var left = max - n;
-                count.textContent = n + ' / ' + max;
-                count.classList.toggle('is-near', left >= 0 && left <= Math.max(20, max * 0.1));
-                count.classList.toggle('is-over', left < 0);
-                if (el.tagName === 'TEXTAREA') {
-                    el.setCustomValidity(left < 0 ? T.over : '');
-                }
-            }
             if (el.getAttribute('aria-invalid') === 'true') { show(field, el); }
         }
 
@@ -120,7 +87,6 @@
             show(field, el);
         });
         update();
-        if (count) { window.addEventListener('load', function () { setTimeout(update, 600); }); }
     }
 
     function setup() {
@@ -139,10 +105,6 @@
         if (name) { name.autocomplete = 'name'; name.minLength = 3; name.maxLength = 35; }
         var addr = document.getElementById('address');
         if (addr) { addr.minLength = 3; addr.maxLength = 100; }
-        ['regionId', 'cityId'].forEach(function (id) {
-            var sel = document.getElementById(id);
-            if (sel && sel.tagName === 'SELECT') { sel.required = true; }
-        });
         var phone = document.getElementById('contactPhone');
         if (phone) { phone.type = 'tel'; phone.autocomplete = 'tel'; }
         if (price) {
@@ -300,33 +262,21 @@
     function wireDetails() {
         var hook = document.getElementById('plugin-hook');
         var cat = document.getElementById('catId');
-        var section = hook ? hook.closest('.post-details') : null;
-        if (!section || !cat) { return; }
-        var note = section.querySelector('[data-post-details-note]');
-        var live = section.querySelector('[data-post-details-live]');
-        var price = document.getElementById('price');
+        if (!hook || !cat) { return; }
+        var live = document.querySelector('[data-post-details-live]');
         var changed = false;
 
         function hasFields() {
             return !!hook.querySelector('input:not([type="hidden"]), select, textarea');
         }
 
-        function sync() {
-            var picked = cat.value !== '';
-            var priceShown = price && price.type !== 'hidden' && !price.closest('.osc-price-hidden');
-            if (note) { note.hidden = picked; }
-            section.classList.toggle('is-empty', picked && !priceShown && !hasFields());
-        }
-
         cat.addEventListener('change', function () { changed = true; });
         hook.addEventListener('osc:item-fields-loaded', function () {
             hook.style.minHeight = '';
-            sync();
             if (!changed || !live || cat.value === '') { return; }
             var name = cat.options[cat.selectedIndex].textContent.trim();
             live.textContent = (hasFields() ? T.fields : T.nofields).replace('%s', name);
         });
-        sync();
     }
 
     // Core hides the real file input inside the drop label; make the label a keyboard control.
