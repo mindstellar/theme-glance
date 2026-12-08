@@ -1,0 +1,52 @@
+name: Tests
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 33061:3306
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The tests run the theme on real core: the newest 7.2 stable release, or develop until there is one.
+      - name: Pick the Shopclass version
+        id: core
+        run: |
+          ref="$(git ls-remote --tags --refs https://github.com/mindstellar/shopclass | awk -F/ '{print $3}' | grep -E "^7\.2\.[0-9]+$" | sort -V | tail -n1)"
+          echo "ref=${ref:-develop}" >> "$GITHUB_OUTPUT"
+
+      - name: Check out Shopclass
+        uses: actions/checkout@v7
+        with:
+          repository: mindstellar/shopclass
+          ref: ${{ steps.core.outputs.ref }}
+          path: core
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli, mbstring
+
+      - name: Install Shopclass dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --working-dir=core
+
+      - name: Check PHP syntax
+        run: |
+          git ls-files '*.php' | xargs -n1 php -l > /dev/null
+
+      - name: Run tests
+        env:
+          SHOPCLASS_CORE: ${{ github.workspace }}/core/
+          DRIFT_DB_PORT: '33061'
+        run: |
+          for f in tests/*.php; do echo "$f"; php "$f" || exit 1; done
