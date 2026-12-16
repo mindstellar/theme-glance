@@ -9,6 +9,16 @@ if (!defined('ABS_PATH')) {
     exit('Direct access is not allowed.');
 }
 
+function glance_home_url(): string
+{
+    return function_exists('osc_home_url') ? osc_home_url() : osc_base_url();
+}
+
+function glance_language_field(): string
+{
+    return function_exists('osc_language_field') ? osc_language_field() : '';
+}
+
 /** The searched category as one id, or 0. Core returns an array on a category route. */
 function glance_search_category_id(): int
 {

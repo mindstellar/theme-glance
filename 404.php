@@ -26,7 +26,7 @@ osc_current_web_theme_path('common/header.php');
         <p class="glance-lead"><?php _e('The ad may have sold, expired or been removed, or the link is mistyped. Search for what you were after.', 'glance'); ?></p>
 
         <form class="glance-notfound-search" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get" role="search">
-            <?php echo osc_language_field(); ?>
+            <?php echo glance_language_field(); ?>
             <input type="hidden" name="page" value="search">
             <label class="visually-hidden" for="glance-404-q"><?php _e('Search ads', 'glance'); ?></label>
             <input id="glance-404-q" type="search" name="sPattern" enterkeyhint="search" autocomplete="off" placeholder="<?php echo osc_esc_html(__('Search ads', 'glance')); ?>">
@@ -35,7 +35,7 @@ osc_current_web_theme_path('common/header.php');
 
         <p class="glance-links">
             <a class="btn" href="<?php echo osc_esc_html(glance_browse_all_url()); ?>"><?php _e('Browse all ads', 'glance'); ?></a>
-            <a class="btn btn-quiet" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Go to the home page', 'glance'); ?></a>
+            <a class="btn btn-quiet" href="<?php echo osc_esc_html(glance_home_url()); ?>"><?php _e('Go to the home page', 'glance'); ?></a>
         </p>
 
         <?php if ($glance_cats) { ?>

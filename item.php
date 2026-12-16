@@ -94,7 +94,7 @@ $ad_sidebar = trim((string) ob_get_clean());
     <div class="item-top">
         <nav aria-label="<?php echo osc_esc_html(__('Breadcrumb', 'glance')); ?>">
             <ol class="crumbs">
-                <li><a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Home', 'glance'); ?></a></li>
+                <li><a href="<?php echo osc_esc_html(glance_home_url()); ?>"><?php _e('Home', 'glance'); ?></a></li>
                 <?php foreach ($ad_trail as $crumb) { ?>
                     <li><a href="<?php echo osc_esc_html($crumb['url']); ?>"><?php echo osc_esc_html($crumb['name']); ?></a></li>
                 <?php } ?>
@@ -303,7 +303,7 @@ $ad_sidebar = trim((string) ob_get_clean());
                         <details class="ad-report">
                             <summary class="btn btn-quiet"><?php echo glance_icon('flag'); ?><?php _e('Report this ad', 'glance'); ?></summary>
                             <form method="post" action="<?php echo osc_esc_html(osc_base_url(true)); ?>">
-                                <?php echo osc_language_field(); ?>
+                                <?php echo glance_language_field(); ?>
                                 <input type="hidden" name="page" value="item">
                                 <input type="hidden" name="action" value="mark">
                                 <input type="hidden" name="id" value="<?php echo $ad_id; ?>">

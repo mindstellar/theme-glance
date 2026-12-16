@@ -37,7 +37,7 @@ $fl_hidden  = array(
     </summary>
     <form class="filters-form nocsrf" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get" data-filters-form
           aria-label="<?php echo osc_esc_html(__('Filter ads', 'glance')); ?>">
-        <?php echo osc_language_field(); ?>
+        <?php echo glance_language_field(); ?>
         <div class="filters-head">
             <h2><?php _e('Filters', 'glance'); ?></h2>
             <button type="button" class="btn btn-quiet btn-icon" data-filters-close>

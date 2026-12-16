@@ -28,7 +28,7 @@ $glance_band     = function_exists('glance_is_account_page') && glance_is_accoun
 
 <header class="site-header">
     <div class="wrap bar">
-        <a class="brand" href="<?php echo osc_esc_html(osc_home_url()); ?>">
+        <a class="brand" href="<?php echo osc_esc_html(glance_home_url()); ?>">
             <?php if ($glance_logo !== '') { ?>
                 <img src="<?php echo osc_esc_html($glance_logo); ?>" alt="<?php echo osc_esc_html(osc_page_title()); ?>" height="36">
             <?php } else { ?>
@@ -39,7 +39,7 @@ $glance_band     = function_exists('glance_is_account_page') && glance_is_accoun
 
         <search class="header-search">
             <form action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get" role="search">
-                <?php echo osc_language_field(); ?>
+                <?php echo glance_language_field(); ?>
                 <input type="hidden" name="page" value="search">
                 <?php if ($glance_cat > 0) { ?>
                     <input type="hidden" name="sCategory" value="<?php echo $glance_cat; ?>">
