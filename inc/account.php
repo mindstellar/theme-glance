@@ -387,7 +387,7 @@ function glance_ad_action(array $action, string $class, string $icon = ''): stri
     // The CSRF token only goes to this site, never to a URL a plugin points elsewhere.
     $root  = rtrim(osc_base_url(), '/') . '/';
     $local = !preg_match('/[\x00-\x20\\\\]/', $url) && (strpos($url, $root) === 0 || preg_match('#^/(?!/)#', $url));
-    $html  = '<form class="glance-inline-form nocsrf" method="post" action="' . osc_esc_html($url) . '">' . ($local ? osc_csrf_token_form() : '');
+    $html  = '<form class="glance-inline-form nocsrf" method="post" action="' . osc_esc_html($url) . '">' . ($local ? osc_language_field() . osc_csrf_token_form() : '');
     foreach ((array) ($action['fields'] ?? array()) as $name => $value) {
         $html .= '<input type="hidden" name="' . osc_esc_html((string) $name) . '" value="' . osc_esc_html((string) $value) . '">';
     }

@@ -26,6 +26,8 @@ foreach (['hSettings', 'hAdminUi', 'hPlugins', 'hWidgets', 'hFields', 'hForms', 
     require_once ABS_PATH . 'oc-includes/osclass/helpers/' . $helper . '.php';
 }
 foreach ([
+    'osc_language_field'            => 'return "<input type=hidden name=lang value=es>";',
+    'osc_home_url'                  => 'return "/es/";',
     'osc_is_edit_page'              => 'return false;',
     'osc_get_currencies'            => 'return array();',
     'osc_current_user_locale'       => "return 'en_US';",

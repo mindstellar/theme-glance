@@ -49,6 +49,7 @@ $wrap = static function (string $html, string $name): string {
 };
 
 $html = $run();
+$pin('the listing form keeps the language once', 1, substr_count($html, 'name=lang value=es'));
 $pin('one call prints core groups, legends and fields in core order', [
     'h:General information', 'title', 'description', 'price', 'photos',
     'h:Listing location', 'location', 'city_area', 'address',

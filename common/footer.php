@@ -102,6 +102,7 @@ $glance_contact_shown = $glance_link_shown(osc_contact_url(), $glance_contact_pl
         <span>&copy; <?php echo date('Y'); ?> <?php echo osc_esc_html(osc_page_title()); ?></span>
         <?php if (function_exists('osc_count_web_enabled_locales') && osc_count_web_enabled_locales() > 1) { ?>
             <form class="lang-switch" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get">
+                <?php echo osc_language_field(); ?>
                 <input type="hidden" name="page" value="language">
                 <label class="visually-hidden" for="glance-lang"><?php _e('Language', 'glance'); ?></label>
                 <select id="glance-lang" name="locale" data-autosubmit>

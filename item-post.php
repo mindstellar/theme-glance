@@ -13,7 +13,7 @@ if (!defined('ABS_PATH')) {
 }
 
 $glance_edit   = osc_is_edit_page();
-$glance_back   = $glance_edit ? osc_item_url() : osc_base_url();
+$glance_back   = $glance_edit ? osc_item_url() : osc_home_url();
 
 // Core prints the built-in fields in the admin's order, with its words, marks and help.
 $glance_args = array('class' => 'post-field', 'req_class' => 'post-req', 'hint_class' => 'post-hint', 'item' => $glance_edit ? osc_item() : null);
@@ -48,6 +48,7 @@ osc_current_web_theme_path('common/header.php');
           data-msg-subcat-pick="<?php echo osc_esc_html(__('Choose a subcategory', 'glance')); ?>"
           data-msg-fields="<?php echo osc_esc_html(__('Details for %s are ready below.', 'glance')); ?>"
           data-msg-nofields="<?php echo osc_esc_html(__('%s has no extra details to fill in.', 'glance')); ?>">
+        <?php echo osc_language_field(); ?>
         <?php ItemForm::route_hidden(); ?>
         <ul id="error_list" class="post-errors" role="alert"></ul>
 
