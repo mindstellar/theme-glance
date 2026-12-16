@@ -22,7 +22,7 @@ osc_current_web_theme_path('common/header.php');
         <h1 id="glance-error-title"><?php _e('Something went wrong', 'glance'); ?></h1>
         <p class="glance-lead"><?php echo osc_esc_html($glance_error); ?></p>
         <p class="glance-links">
-            <a class="btn btn-primary" href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Go to the home page', 'glance'); ?></a>
+            <a class="btn btn-primary" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Go to the home page', 'glance'); ?></a>
             <a class="btn" href="<?php echo osc_esc_html(osc_contact_url()); ?>"><?php _e('Contact us', 'glance'); ?></a>
         </p>
     </section>

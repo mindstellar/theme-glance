@@ -34,7 +34,7 @@ osc_current_web_theme_path('common/header.php');
     <?php if ($sr_cat > 0) { ?>
         <nav aria-label="<?php echo osc_esc_html(__('Breadcrumb', 'glance')); ?>">
             <ol class="crumbs">
-                <li><a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Home', 'glance'); ?></a></li>
+                <li><a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Home', 'glance'); ?></a></li>
                 <?php $sr_trail = glance_category_trail($sr_cat);
                 foreach ($sr_trail as $sr_i => $sr_step) { ?>
                     <?php if ($sr_i === count($sr_trail) - 1) { ?>
@@ -60,6 +60,7 @@ osc_current_web_theme_path('common/header.php');
             <?php osc_current_web_theme_path('common/filters.php'); ?>
             <?php if ($sr_total > 0) { ?>
                 <form class="sort" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get">
+                    <?php echo osc_language_field(); ?>
                     <input type="hidden" name="page" value="search">
                     <label for="glance-sort"><?php _e('Sort', 'glance'); ?></label>
                     <select id="glance-sort" name="glance_sort" data-sort>

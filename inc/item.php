@@ -410,7 +410,7 @@ function glance_item_jsonld(array $photos, array $trail): string
     $graph = isset($product['offers']) ? array($product) : array();
 
     if ($trail) {
-        $list = array(array('@type' => 'ListItem', 'position' => 1, 'name' => __('Home', 'glance'), 'item' => osc_base_url()));
+        $list = array(array('@type' => 'ListItem', 'position' => 1, 'name' => __('Home', 'glance'), 'item' => osc_home_url()));
         foreach ($trail as $crumb) {
             $list[] = array('@type' => 'ListItem', 'position' => count($list) + 1, 'name' => $crumb['name'], 'item' => $crumb['url']);
         }

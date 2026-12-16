@@ -100,6 +100,9 @@ $stored = static function (string $key) use ($admin): ?string {
     return $row === null ? null : (string) $row[0];
 };
 $as = static function (string $locale, callable $read) {
+    if (class_exists(\mindstellar\language\RequestLocale::class)) {
+        return \mindstellar\language\RequestLocale::run($locale, $read);
+    }
     $_COOKIE['oc_userLocale'] = $locale;
     $value = $read();
     unset($_COOKIE['oc_userLocale']);
