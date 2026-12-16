@@ -12,12 +12,12 @@
 Theme Name: glance
 Theme URI: https://github.com/mindstellar/theme-glance
 Description: Glance — a classifieds theme for comparing. Scan a list of ads and read each one in a side panel without losing your place.
-Version: 1.3.0
+Version: 1.4.0
 Author: Mindstellar
 Author URI: https://mindstellar.com
 Widgets: header, footer
 Theme update URI: glance
-Requires Shopclass: 7.2.0
+Requires Shopclass: 7.2.0.beta2
 Tested up to: 7.2.0
 Requires PHP: 8.2
 Modes: classifieds

@@ -4,7 +4,7 @@ A classifieds theme for comparing ads. You scan the list and read each ad in a s
 
 ## Requirements
 
-- Shopclass 7.2.0 or later
+- Shopclass 7.2.0.beta2 or later
 - PHP 8.2 or later
 - No plugins needed. The home page map needs the Map search plugin (Shopclass 7.1).
 
