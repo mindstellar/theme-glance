@@ -89,7 +89,6 @@ osc_run_hook('item_sidebar', osc_item());
 $ad_sidebar = trim((string) ob_get_clean());
 ?>
 <div class="wrap item-page">
-    <?php echo glance_item_jsonld($ad_photos, $ad_trail); ?>
 
     <div class="item-top">
         <nav aria-label="<?php echo osc_esc_html(__('Breadcrumb', 'glance')); ?>">

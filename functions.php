@@ -32,7 +32,13 @@ osc_add_theme_support('chrome', array(
     'footer' => 'common/footer.php',
 ));
 
-osc_add_theme_support('head');
+osc_add_theme_support('head', array(
+    'image' => static function (): string {
+        $logo = glance_logo_url();
+
+        return $logo !== '' && !preg_match('/\.svg$/i', (string) parse_url($logo, PHP_URL_PATH)) ? $logo : '';
+    },
+));
 
 // Glance styles core's pages and comments block itself.
 osc_add_theme_support('core-styles', false);
