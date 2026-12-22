@@ -123,6 +123,7 @@ body:has(.oe-account-main .osc-user-delete-account) .glance-band-post {
 .oe-page .oe-account-nav a:hover { background: var(--sunk); }
 .oe-page .oe-account-nav a[aria-current] { background: var(--accent-tint); color: var(--accent); font-weight: 650; }
 .oe-page .oe-nav-icon { flex: none; opacity: 0.7; }
+.oe-page .oe-account-nav a:not(:has(> .oe-nav-icon)) { padding-inline-start: calc(var(--sp-3) * 2 + 18px); }
 .oe-page .oe-account-nav a[aria-current] .oe-nav-icon { opacity: 1; }
 .oe-page .oe-account-nav-heading { margin: var(--sp-4) var(--sp-3) var(--sp-1); color: var(--muted); font-size: var(--fs-xs, 0.75rem); font-weight: 650; }
 .oe-page .oe-account-nav-toggle { display: none; }
