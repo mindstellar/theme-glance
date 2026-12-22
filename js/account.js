@@ -49,7 +49,7 @@
     /* Scroll the current tab into view on the phone tab strip, without moving the page. The strip
        fades at each end that has hidden tabs (data-more-start, data-more-end). */
     function revealCurrentTab() {
-        document.querySelectorAll('.oe-account-nav ul, .oe-tabs').forEach((list) => {
+        document.querySelectorAll('.oe-tabs').forEach((list) => {
             const ends = () => {
                 const max = list.scrollWidth - list.clientWidth;
                 const at = Math.abs(list.scrollLeft);
